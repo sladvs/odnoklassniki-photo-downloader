@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "OK Photo Downloader",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Скачивает все фото из альбома Одноклассников (ok.ru) в оригинальном размере одним нажатием.",
   "permissions": ["downloads"],
+  "host_permissions": ["https://*.okcdn.ru/*"],
   "icons": {
     "48": "icons/icon-48.png",
     "96": "icons/icon-96.png",
@@ -18,8 +19,7 @@
     }
   },
   "background": {
-    "scripts": ["background.js"],
-    "service_worker": "background.js"
+    "scripts": ["zip.js", "background.js"]
   },
   "content_scripts": [
     {

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "OK Photo Downloader",
+  "version": "1.0.0",
+  "description": "Скачивает все фото из альбома Одноклассников (ok.ru) в оригинальном размере одним нажатием.",
+  "permissions": ["downloads"],
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Скачать все фото с этой страницы ok.ru",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://ok.ru/*"],
+      "js": ["parse.js", "content.js"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "odnoklassniki-photo-downloader@sladvs",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

@@ -40,7 +40,7 @@
 
 ### Chrome, Яндекс Браузер, Edge, Opera, Brave
 
-1. На странице [Releases](https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest) скачайте файл `ok_photo_downloader-chrome-….zip` и распакуйте его в папку, которую не будете удалять.
+1. На странице [Releases](https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest) скачайте файл `ok_photo_downloader-chrome.zip` ([прямая ссылка](https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest/download/ok_photo_downloader-chrome.zip)) и распакуйте его в папку, которую не будете удалять.
 2. Откройте страницу расширений: `chrome://extensions` (в Яндекс Браузере — `browser://extensions`, в Edge — `edge://extensions`).
 3. Включите **«Режим разработчика»** и нажмите **«Загрузить распакованное расширение»**, выберите распакованную папку.
 4. Закрепите оранжевый значок со стрелкой на панели (значок пазла 🧩).

@@ -72,6 +72,7 @@ h1 span { color: var(--accent); }
 .btn.primary:hover { background: var(--accent-dark); }
 .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .btn.secondary:hover { border-color: var(--accent); }
+.pair { display: contents; }
 .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
 .shot { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.14); display: block; }
 section { padding: 56px 0; border-top: 1px solid var(--line); }
@@ -116,7 +117,7 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--m
         <p class="lead">Бесплатное расширение для браузера сохраняет целые альбомы ok.ru в оригинальном качестве — по папкам или одним ZIP-архивом. Без пароля, подписок и сторонних сайтов.</p>
         <div class="btns" id="cta">
           <a class="btn primary" data-browser="firefox" href="https://addons.mozilla.org/ru/firefox/addon/ok-photo-downloader/">Добавить в Firefox</a>
-          <a class="btn primary" data-browser="chromium" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest">Скачать для Chrome / Яндекс / Edge</a>
+          <span class="pair" data-browser="chromium"><a class="btn primary" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest/download/ok_photo_downloader-chrome.zip" download>Скачать для Chrome / Яндекс / Edge</a><a class="btn secondary" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest">Открыть на GitHub</a></span>
         </div>
         <p class="note">Работает в Firefox, Zen, Chrome, Яндекс Браузере, Edge, Opera и Brave. Открытый исходный код, лицензия MIT.</p>
       </div>
@@ -160,8 +161,8 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--m
         </div>
         <div class="card">
           <h3>Chrome, Яндекс Браузер, Edge, Opera, Brave</h3>
-          <ol><li>Скачайте <code>ok_photo_downloader-chrome-….zip</code> и распакуйте в папку, которую не будете удалять.</li><li>Откройте <code>chrome://extensions</code> (Яндекс — <code>browser://extensions</code>, Edge — <code>edge://extensions</code>).</li><li>Включите «Режим разработчика» → «Загрузить распакованное расширение» → выберите папку.</li></ol>
-          <a class="btn primary" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest">Скачать для Chromium</a>
+          <ol><li>Скачайте архив и распакуйте в папку, которую не будете удалять.</li><li>Откройте <code>chrome://extensions</code> (Яндекс — <code>browser://extensions</code>, Edge — <code>edge://extensions</code>).</li><li>Включите «Режим разработчика» → «Загрузить распакованное расширение» → выберите папку.</li></ol>
+          <div class="btns"><a class="btn primary" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest/download/ok_photo_downloader-chrome.zip" download>Скачать архив</a><a class="btn secondary" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest">Открыть на GitHub</a></div>
           <p class="note">Новые версии — на той же странице загрузки.</p>
         </div>
       </div>
@@ -191,7 +192,8 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--m
   const mine = cta.querySelector(`[data-browser="${isFirefox ? 'firefox' : 'chromium'}"]`);
   const other = cta.querySelector(`[data-browser="${isFirefox ? 'chromium' : 'firefox'}"]`);
   cta.prepend(mine);
-  other.classList.replace('primary', 'secondary');
+  other.querySelectorAll('.primary').forEach((b) => b.classList.replace('primary', 'secondary'));
+  if (other.classList.contains('primary')) other.classList.replace('primary', 'secondary');
 </script>
 </body>
 </html>

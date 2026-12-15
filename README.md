@@ -12,6 +12,8 @@
 
 Работает в **Firefox** и **Zen**, а также в **Chrome**, **Яндекс Браузере**, **Edge**, **Opera** и **Brave**.
 
+Сайт с инструкцией: **https://sladvs.github.io/odnoklassniki-photo-downloader/**
+
 ![Окно расширения: найдено 248 фото, переключатель «Скачать одним ZIP-архивом», кнопки «Скачать» и «Отмена»](store/screenshots/2-zip.png)
 
 ## Установка
@@ -104,7 +106,7 @@
 node test.js && node test-zip.js                                       # самопроверка: разбор страниц ok.ru и сборка ZIP
 npx web-ext lint --ignore-files "test*.js"                             # проверка расширения
 npx web-ext run                                                        # запустить Firefox с расширением
-npx web-ext build --ignore-files "test*.js" "store/**" "build/**" build-chrome.js "offscreen*" README.md LICENSE  # zip для addons.mozilla.org
+npx web-ext build --ignore-files "test*.js" "store/**" "build/**" "docs/**" build-chrome.js "offscreen*" README.md LICENSE  # zip для addons.mozilla.org
 node build-chrome.js  # папка build/chrome и zip для Chrome Web Store / Edge Add-ons
 ```
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sladvs.github.io/odnoklassniki-photo-downloader/sitemap.xml

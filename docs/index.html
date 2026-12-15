@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как скачать все фото из Одноклассников (ok.ru) — бесплатное расширение</title>
+<meta name="description" content="Скачайте все фото из Одноклассников целыми альбомами в оригинальном качестве — по папкам или одним ZIP-архивом. Бесплатное расширение для Firefox, Chrome, Яндекс Браузера и Edge. Без пароля и сторонних сайтов.">
+<link rel="canonical" href="https://sladvs.github.io/odnoklassniki-photo-downloader/">
+<link rel="icon" href="img/icon-32.png" type="image/png">
+<meta name="theme-color" content="#ee8208">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Скачать все фото из Одноклассников за пару кликов">
+<meta property="og:description" content="Бесплатное расширение: все альбомы ok.ru в оригинальном качестве, по папкам или одним ZIP-архивом.">
+<meta property="og:url" content="https://sladvs.github.io/odnoklassniki-photo-downloader/">
+<meta property="og:image" content="https://sladvs.github.io/odnoklassniki-photo-downloader/img/2-zip.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OK Photo Downloader",
+  "description": "Расширение для браузера, которое скачивает все фото из альбомов Одноклассников (ok.ru) в оригинальном качестве — по папкам или одним ZIP-архивом.",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "browserRequirements": "Firefox, Chrome, Яндекс Браузер, Edge, Opera, Brave",
+  "softwareVersion": "1.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://sladvs.github.io/odnoklassniki-photo-downloader/",
+  "downloadUrl": "https://addons.mozilla.org/ru/firefox/addon/ok-photo-downloader/",
+  "screenshot": "https://sladvs.github.io/odnoklassniki-photo-downloader/img/2-zip.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Как скачать все фото из Одноклассников сразу?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Установите бесплатное расширение OK Photo Downloader, откройте на ok.ru раздел «Фото» или альбом и нажмите на значок расширения. Оно само найдёт все фото и скачает их по папкам альбомов или одним ZIP-архивом." } },
+    { "@type": "Question", "name": "Нужно ли вводить пароль от Одноклассников?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Нет. Расширение работает в вашем браузере, где вы уже вошли в ОК, и никуда не отправляет ваши данные." } },
+    { "@type": "Question", "name": "В каком качестве скачиваются фото?",
+      "acceptedAnswer": { "@type": "Answer", "text": "В оригинальном — так же, как через кнопку «Скачать» в самих Одноклассниках, а не уменьшенные превью." } },
+    { "@type": "Question", "name": "Можно ли скачать фото из альбома другого человека или группы?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да, если этот альбом открыт для вас на сайте. Закрытые чужие альбомы расширение скачать не может." } },
+    { "@type": "Question", "name": "Это платно?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Нет, расширение бесплатное и с открытым исходным кодом." } }
+  ]
+}
+</script>
+<style>
+:root { --accent: #ee8208; --accent-dark: #c96c00; --ink: #1d1d1f; --muted: #5f6368; --bg: #fffaf4; --card: #fff; --line: #f0e2d0; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--accent-dark); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header.top { display: flex; align-items: center; gap: 10px; padding: 18px 0; font-weight: 700; }
+header.top img { width: 32px; height: 32px; }
+header.top nav { margin-left: auto; display: flex; gap: 18px; font-weight: 500; font-size: 15px; }
+header.top nav a { color: var(--muted); text-decoration: none; }
+header.top nav a:hover { color: var(--ink); }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 36px 0 56px; }
+h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -0.02em; }
+h1 span { color: var(--accent); }
+.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 16px; }
+.btn.primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(238,130,8,.3); }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn.secondary:hover { border-color: var(--accent); }
+.note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+.shot { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.14); display: block; }
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 32px; line-height: 1.2; margin: 0 0 28px; letter-spacing: -0.01em; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; counter-reset: s; }
+ol.steps li { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; counter-increment: s; }
+ol.steps h3 { margin: 0 0 8px; font-size: 21px; }
+ol.steps h3::before { content: counter(s); display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 10px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-size: 16px; vertical-align: 2px; }
+ol.steps p { margin: 0; color: var(--muted); }
+.install { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.install ol { padding-left: 20px; margin: 10px 0 16px; color: var(--muted); }
+.install code { background: #f6efe6; padding: 1px 6px; border-radius: 5px; font-size: 15px; color: var(--ink); }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 10px 0 0; color: var(--muted); }
+footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+@media (max-width: 800px) {
+  .hero, ol.steps li, .install { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  header.top nav { display: none; }
+  .hero { padding-top: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="img/icon-128.png" alt="" width="32" height="32">
+    OK Photo Downloader
+    <nav><a href="#how">Как пользоваться</a><a href="#install">Установка</a><a href="#faq">Вопросы</a><a href="https://github.com/sladvs/odnoklassniki-photo-downloader">GitHub</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Скачайте все фото из <span>Одноклассников</span> за пару кликов</h1>
+        <p class="lead">Бесплатное расширение для браузера сохраняет целые альбомы ok.ru в оригинальном качестве — по папкам или одним ZIP-архивом. Без пароля, подписок и сторонних сайтов.</p>
+        <div class="btns" id="cta">
+          <a class="btn primary" data-browser="firefox" href="https://addons.mozilla.org/ru/firefox/addon/ok-photo-downloader/">Добавить в Firefox</a>
+          <a class="btn primary" data-browser="chromium" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest">Скачать для Chrome / Яндекс / Edge</a>
+        </div>
+        <p class="note">Работает в Firefox, Zen, Chrome, Яндекс Браузере, Edge, Opera и Brave. Открытый исходный код, лицензия MIT.</p>
+      </div>
+      <img class="shot" src="img/2-zip.png" width="1280" height="800" alt="Окно расширения на странице альбома: найдено 248 фото, переключатель «Скачать одним ZIP-архивом» и кнопка «Скачать»">
+    </div>
+
+    <section>
+      <h2>Почему это удобно</h2>
+      <div class="features">
+        <div class="card"><h3>Все альбомы сразу</h3><p>На странице «Фото» скачиваются все ваши фото, каждый альбом — в свою папку с его названием.</p></div>
+        <div class="card"><h3>Оригинальное качество</h3><p>Как кнопка «Скачать» в самих Одноклассниках, а не уменьшенные превью.</p></div>
+        <div class="card"><h3>Файлами или архивом</h3><p>Сохраняйте фото по одному в «Загрузки» или всё одним ZIP-файлом.</p></div>
+        <div class="card"><h3>Без пароля</h3><p>Расширение работает в вашем браузере, где вы уже вошли в ОК. Ничего не собирает и никуда не отправляет.</p></div>
+        <div class="card"><h3>Бесплатно</h3><p>Никаких подписок, лимитов и рекламы. Код открыт на GitHub.</p></div>
+        <div class="card"><h3>Докачка</h3><p>Видно, сколько скачано. Можно остановить в любой момент и докачать то, что не получилось.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Как скачать фото из Одноклассников</h2>
+      <ol class="steps">
+        <li><div><h3>Откройте фото на ok.ru</h3><p>Зайдите в Одноклассники и откройте раздел «Фото» в своём профиле — скачаются все альбомы. Или откройте один нужный альбом, свой, друга или группы. Нажмите на оранжевый значок расширения: оно само пролистает страницу и найдёт все фото.</p></div>
+          <img class="shot" src="img/1-found.png" width="1280" height="800" loading="lazy" alt="Расширение нашло все фото на странице альбома Одноклассников"></li>
+        <li><div><h3>Выберите, как сохранить</h3><p>По одному файлу — фото лягут в папку «Загрузки/OK/Название альбома». Или включите «Скачать одним ZIP-архивом» и нажмите «Скачать».</p></div>
+          <img class="shot" src="img/2-zip.png" width="1280" height="800" loading="lazy" alt="Переключатель «Скачать одним ZIP-архивом»"></li>
+        <li><div><h3>Дождитесь окончания</h3><p>Фото скачиваются с небольшой паузой, чтобы сайт не ограничил доступ: около 1–2 секунд на фото. Вкладку не закрывайте, остановить можно в любой момент.</p></div>
+          <img class="shot" src="img/3-progress.png" width="1280" height="800" loading="lazy" alt="Ход загрузки фото из Одноклассников"></li>
+        <li><div><h3>Готово</h3><p>Все фото — в папке «Загрузки», разложены по альбомам. Если что-то не скачалось, нажмите «Докачать».</p></div>
+          <img class="shot" src="img/4-done.png" width="1280" height="800" loading="lazy" alt="Все фото скачаны и разложены по папкам альбомов"></li>
+      </ol>
+    </section>
+
+    <section id="install">
+      <h2>Установка</h2>
+      <div class="install">
+        <div class="card">
+          <h3>Firefox и Zen</h3>
+          <ol><li>Откройте страницу расширения в каталоге Mozilla.</li><li>Нажмите «Добавить в Firefox».</li><li>Закрепите значок на панели (значок пазла).</li></ol>
+          <a class="btn primary" href="https://addons.mozilla.org/ru/firefox/addon/ok-photo-downloader/">Добавить в Firefox</a>
+          <p class="note">Обновляется автоматически.</p>
+        </div>
+        <div class="card">
+          <h3>Chrome, Яндекс Браузер, Edge, Opera, Brave</h3>
+          <ol><li>Скачайте <code>ok_photo_downloader-chrome-….zip</code> и распакуйте в папку, которую не будете удалять.</li><li>Откройте <code>chrome://extensions</code> (Яндекс — <code>browser://extensions</code>, Edge — <code>edge://extensions</code>).</li><li>Включите «Режим разработчика» → «Загрузить распакованное расширение» → выберите папку.</li></ol>
+          <a class="btn primary" href="https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest">Скачать для Chromium</a>
+          <p class="note">Новые версии — на той же странице загрузки.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Частые вопросы</h2>
+      <details><summary>Как скачать все фото из Одноклассников сразу?</summary><p>Установите расширение, откройте на ok.ru раздел «Фото» и нажмите на значок расширения. Оно найдёт все фото во всех альбомах и скачает их по папкам или одним ZIP-архивом.</p></details>
+      <details><summary>Нужно ли вводить пароль от Одноклассников?</summary><p>Нет. Расширение работает в вашем браузере, где вы уже вошли в ОК, и никуда не отправляет ваши данные.</p></details>
+      <details><summary>В каком качестве скачиваются фото?</summary><p>В оригинальном — так же, как через кнопку «Скачать» в самих Одноклассниках.</p></details>
+      <details><summary>Можно ли скачать фото из чужого альбома или группы?</summary><p>Да, если альбом открыт для вас на сайте. Закрытые альбомы скачать нельзя.</p></details>
+      <details><summary>Браузер спрашивает, куда сохранить каждое фото</summary><p>В настройках браузера включите «Всегда сохранять файлы в папку загрузок» (или выключите «Спрашивать, куда сохранять»). Либо скачивайте одним ZIP-архивом.</p></details>
+      <details><summary>Сколько фото можно скачать?</summary><p>Ограничений нет. Для очень больших коллекций (несколько тысяч фото) лучше скачивать по одному файлу, а не архивом: архив собирается в памяти браузера.</p></details>
+      <details><summary>Что-то не работает</summary><p>Одноклассники иногда меняют сайт. Напишите о проблеме на <a href="https://github.com/sladvs/odnoklassniki-photo-downloader/issues">GitHub</a> — укажите адрес страницы и что написано в окне расширения.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    OK Photo Downloader — бесплатное расширение с открытым кодом (<a href="https://github.com/sladvs/odnoklassniki-photo-downloader">GitHub</a>, лицензия MIT).
+    Не связано с компанией «Одноклассники» и VK.
+  </footer>
+</div>
+<script>
+  // Put the button for the visitor's browser first.
+  const isFirefox = /firefox/i.test(navigator.userAgent);
+  const cta = document.getElementById('cta');
+  const mine = cta.querySelector(`[data-browser="${isFirefox ? 'firefox' : 'chromium'}"]`);
+  const other = cta.querySelector(`[data-browser="${isFirefox ? 'chromium' : 'firefox'}"]`);
+  cta.prepend(mine);
+  other.classList.replace('primary', 'secondary');
+</script>
+</body>
+</html>

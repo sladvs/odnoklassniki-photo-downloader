@@ -1,8 +1,9 @@
 // Toolbar click opens the panel on ok.ru; files are saved through the browser's download manager.
-// ZIP mode: photos are fetched here (host permission for okcdn.ru, no CORS) and packed with zip.js.
+// ZIP mode: photos are fetched with the extension's host permission for okcdn.ru (no CORS) and packed with zip.js.
+// Firefox runs this as a background page with zip.js loaded. Chrome runs it as a service worker, which has no
+// URL.createObjectURL, so there the archive is built in an offscreen document (see offscreen-host.js, Chrome build only).
 const api = globalThis.browser ?? chrome;
-const zips = new Map(); // tabId -> ZipWriter
-const blobUrls = new Map(); // downloadId -> object URL to free when done
+const zipHost = typeof createZipHost === 'function' ? createZipHost() : offscreenZipHost();
 
 api.action.onClicked.addListener((tab) => {
   api.tabs.sendMessage(tab.id, { cmd: 'toggle' }).catch(() => {
@@ -19,41 +20,30 @@ async function handle(msg, tabId) {
       await api.downloads.download({ url: msg.url, filename: msg.filename, conflictAction: 'overwrite' });
       return;
     case 'zipStart':
-      zips.set(tabId, new ZipWriter());
-      return;
-    case 'zipAdd': {
-      const zip = zips.get(tabId);
-      if (!zip) throw new Error('архив не начат');
-      const res = await fetch(msg.url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      zip.add(msg.name, new Uint8Array(await res.arrayBuffer()));
-      return;
-    }
+      return zipHost.start(tabId);
+    case 'zipAdd':
+      return zipHost.add(tabId, msg.url, msg.name);
     case 'zipFinish': {
-      const zip = zips.get(tabId);
-      zips.delete(tabId);
-      if (!zip || !zip.count) return;
-      // shortcut: URL.createObjectURL needs a background page (Firefox); Chrome's service worker lacks it, so ZIP is Firefox-only for now
-      const url = URL.createObjectURL(new Blob(zip.finish(), { type: 'application/zip' }));
-      const id = await api.downloads.download({ url, filename: msg.filename, conflictAction: 'uniquify' });
-      blobUrls.set(id, url);
+      const url = await zipHost.finish(tabId);
+      if (url) await api.downloads.download({ url, filename: msg.filename, conflictAction: 'uniquify' });
       return;
     }
     case 'zipCancel':
-      zips.delete(tabId);
-      return;
+      return zipHost.cancel(tabId);
   }
 }
 
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!sender.tab || !msg.cmd) return; // only the content script talks to us
   handle(msg, sender.tab.id).then(() => sendResponse({ ok: true }), (e) => sendResponse({ error: String(e.message || e) }));
   return true; // async sendResponse (works in both Firefox and Chrome)
 });
 
-api.downloads.onChanged.addListener((d) => {
-  if (blobUrls.has(d.id) && d.state && d.state.current !== 'in_progress') {
-    URL.revokeObjectURL(blobUrls.get(d.id));
-    blobUrls.delete(d.id);
-  }
+// Free the archive's memory once its download ends. Looked up by URL, so it also works after Chrome
+// restarts the service worker and forgets everything it held.
+api.downloads.onChanged.addListener(async (d) => {
+  if (!d.state || d.state.current === 'in_progress') return;
+  const [item] = await api.downloads.search({ id: d.id });
+  if (item?.url.startsWith(`blob:${location.origin}`)) zipHost.revoke(item.url);
 });
-api.tabs.onRemoved.addListener((tabId) => zips.delete(tabId));
+api.tabs.onRemoved.addListener((tabId) => zipHost.cancel(tabId));

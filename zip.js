@@ -72,4 +72,35 @@ class ZipWriter {
   }
 }
 
+// Archives being built, one per tab. Lives in the Firefox background page, or in Chrome's offscreen document
+// (Chrome's service worker has no URL.createObjectURL).
+function createZipHost() {
+  const zips = new Map();
+  return {
+    start(tabId) {
+      zips.set(tabId, new ZipWriter());
+    },
+    async add(tabId, url, name) {
+      const zip = zips.get(tabId);
+      if (!zip) throw new Error('архив не начат');
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      zip.add(name, new Uint8Array(await res.arrayBuffer()));
+    },
+    // Returns an object URL of the finished archive, or null if nothing was added.
+    finish(tabId) {
+      const zip = zips.get(tabId);
+      zips.delete(tabId);
+      if (!zip || !zip.count) return null;
+      return URL.createObjectURL(new Blob(zip.finish(), { type: 'application/zip' }));
+    },
+    cancel(tabId) {
+      zips.delete(tabId);
+    },
+    revoke(url) {
+      URL.revokeObjectURL(url);
+    },
+  };
+}
+
 if (typeof module !== 'undefined') module.exports = { ZipWriter, crc32 };

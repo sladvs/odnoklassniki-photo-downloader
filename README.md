@@ -10,13 +10,15 @@
 - **Аккуратно по папкам.** Каждый альбом — в своей папке с его названием.
 - **Файлами или одним архивом.** Как удобнее: по одному фото в папку загрузок или всё сразу в ZIP.
 
-Работает в браузерах **Firefox** и **Zen**.
+Работает в **Firefox** и **Zen**, а также в **Chrome**, **Яндекс Браузере**, **Edge**, **Opera** и **Brave**.
 
 ![Окно расширения: найдено 248 фото, переключатель «Скачать одним ZIP-архивом», кнопки «Скачать» и «Отмена»](store/screenshots/2-zip.png)
 
 ## Установка
 
-### **[➜ Установить из каталога дополнений Firefox](https://addons.mozilla.org/ru/firefox/addon/ok-photo-downloader/)**
+### Firefox и Zen
+
+**[➜ Установить из каталога дополнений Firefox](https://addons.mozilla.org/ru/firefox/addon/ok-photo-downloader/)**
 
 1. Откройте ссылку выше в Firefox или Zen и нажмите **«Добавить в Firefox»**.
 2. На панели браузера появится оранжевый значок со стрелкой. Если не видно — нажмите на значок пазла 🧩 и закрепите его.
@@ -33,6 +35,15 @@
 Такая установка временная и пропадает после перезапуска браузера.
 
 </details>
+
+### Chrome, Яндекс Браузер, Edge, Opera, Brave
+
+1. На странице [Releases](https://github.com/sladvs/odnoklassniki-photo-downloader/releases/latest) скачайте файл `ok_photo_downloader-chrome-….zip` и распакуйте его в папку, которую не будете удалять.
+2. Откройте страницу расширений: `chrome://extensions` (в Яндекс Браузере — `browser://extensions`, в Edge — `edge://extensions`).
+3. Включите **«Режим разработчика»** и нажмите **«Загрузить распакованное расширение»**, выберите распакованную папку.
+4. Закрепите оранжевый значок со стрелкой на панели (значок пазла 🧩).
+
+Установка постоянная, но обновлять придётся вручную: скачать новую версию и нажать «Обновить» на странице расширений.
 
 ## Как скачать фото
 
@@ -93,7 +104,8 @@
 node test.js && node test-zip.js                                       # самопроверка: разбор страниц ok.ru и сборка ZIP
 npx web-ext lint --ignore-files "test*.js"                             # проверка расширения
 npx web-ext run                                                        # запустить Firefox с расширением
-npx web-ext build --ignore-files "test*.js" "store/**" README.md LICENSE  # собрать zip для магазина
+npx web-ext build --ignore-files "test*.js" "store/**" "build/**" build-chrome.js "offscreen*" README.md LICENSE  # zip для addons.mozilla.org
+node build-chrome.js  # папка build/chrome и zip для Chrome Web Store / Edge Add-ons
 ```
 
 Как устроено: `content.js` листает альбом (прокрутка + кнопка «Показать ещё») и собирает ссылки вида `/…/album/<albumId>/<photoId>`; для каждого фото загружает его страницу и берёт из неё ссылку штатной кнопки «Скачать» (`downloadUrl`, запасной вариант — `og:image`). Разбор страниц — в `parse.js`; если ОК поменяет вёрстку, чинить там. `background.js` сохраняет файлы через менеджер загрузок браузера, а в режиме архива сам скачивает фото с `okcdn.ru` и упаковывает их в ZIP (`zip.js`, без сжатия и сторонних библиотек).
